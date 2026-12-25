@@ -15,5 +15,5 @@ export const site = {
     resume: "",
   },
   // github url, used for links in the case studies
-  repo: "",
+  repo: "https://github.com/Bakobako112/portfolio",
 } as const;
