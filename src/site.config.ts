@@ -4,13 +4,13 @@ export const site = {
   role: "Full-stack developer",
   headline: "I build web products end to end, from the database to the AI features.",
   about: [
-    "Replace this with two or three sentences about you: what you have worked on, what you are good at, and what you want to do next.",
-    "A second short paragraph works well for something specific, like a problem you enjoyed solving or the kind of team you do your best work in.",
+    "I'm a self-taught developer. What I enjoy most is the whole product: taking an idea from nothing to something people can open and use, and working on every part of it along the way.",
+    "I'm looking for an internship or a junior role where I can work on a real product and learn from people who have done it longer than I have. If that sounds like your team, send me an email.",
   ],
   location: "",
   email: "sergi.avlokhashvili@gmail.com",
   links: {
-    github: "",
+    github: "https://github.com/Bakobako112",
     linkedin: "",
     resume: "",
   },
