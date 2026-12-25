@@ -35,16 +35,14 @@ The default model, Claude Opus 5.6, needs an account with 30-day data retention.
 
 ## Deploy to Vercel
 
-1. Import the repository in Vercel.
-2. Add a Postgres database (Neon, from Vercel's Storage tab) so that `DATABASE_URL` is set. Without one the site still works, but each server instance has its own data and visitors can see it reset.
-3. Create the tables and sales history once, from your computer:
+1. Import the repository in Vercel and deploy.
+2. In the project's Storage tab, add a Neon Postgres database and connect it to the project. This sets `DATABASE_URL`.
+3. Redeploy. The build creates the tables and fills in the sales history (see `vercel.json`).
+4. Optional: add `ANTHROPIC_API_KEY` in Settings, Environment Variables, and redeploy to turn on the live analyst.
 
-   ```bash
-   DATABASE_URL="postgres://..." npm run db:setup
-   ```
+Without a database the site still works, but each server instance keeps its own copy of the data, so visitors can see it reset.
 
-   This adds about 18 months of future sales, which stay hidden until their day comes. Run it again before they run out.
-4. Add `ANTHROPIC_API_KEY` if you want the live analyst.
+Each deploy adds sales up to about 18 months ahead. They stay hidden until their day comes, so deploy at least once a year to keep the charts full.
 
 ## Tests
 

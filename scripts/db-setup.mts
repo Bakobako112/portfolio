@@ -7,10 +7,10 @@ import type { Db } from "../src/db/types";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
-  console.error("Set DATABASE_URL first. Local development does not need this script.");
-  process.exit(1);
+  console.log("No DATABASE_URL, skipping database setup.");
+  process.exit(0);
 }
-const client = postgres(url, { max: 1, onnotice: () => {} });
+const client = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
 const db = drizzle(client, { schema });
 await migrate(db, { migrationsFolder: "drizzle" });
 const added = await seedBaseline(db as unknown as Db, { horizonDays: 540 });
